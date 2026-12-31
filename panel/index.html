@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多邮箱聚合 · Mail Inbox</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div id="app" class="ml-app">
+    <header class="ml-header" id="mainHeader">
+      <div class="ml-title-row">
+        <div class="ml-brand">
+          <span class="ml-brand-name">邮箱聚合</span>
+          <span class="ml-unseen-pill hidden" id="totalUnseenPill">0 未读</span>
+        </div>
+        <div class="ml-actions">
+          <button id="btnAddAccount" class="ml-btn-accent" title="添加或管理邮箱">+ 邮箱</button>
+          <button id="btnNotifyToggle" class="ml-icon-btn" title="新邮件桌面通知开关">🔔</button>
+          <button id="btnRefresh" class="ml-icon-btn" title="立即同步全部邮箱">↻</button>
+        </div>
+      </div>
+
+      <div class="ml-accounts-bar" id="accountPills"></div>
+
+      <div class="ml-toolbar">
+        <input id="searchInput" class="ml-search" type="search" placeholder="筛选发件人、主题…" />
+        <button id="btnUnreadOnly" class="ml-filter-btn">仅未读</button>
+        <span id="syncTime" class="ml-sync-time"></span>
+      </div>
+    </header>
+
+    <div id="errorBar" class="ml-error-bar hidden"></div>
+
+    <!-- Email list view -->
+    <main id="listView" class="ml-list"></main>
+
+    <!-- Email reader view -->
+    <section id="readerView" class="ml-reader hidden">
+      <div class="ml-reader-top">
+        <button id="btnBackList" class="ml-back-btn">← 返回</button>
+        <span id="readerAcctPill" class="ml-acct-tag"></span>
+        <div class="ml-reader-ops">
+          <button id="btnToggleMode" class="ml-mini-btn">排版视图</button>
+          <button id="btnMarkRead" class="ml-mini-btn primary">标为已读</button>
+        </div>
+      </div>
+      <div class="ml-reader-meta">
+        <div id="readerSubject" class="ml-reader-subject"></div>
+        <div id="readerFrom" class="ml-reader-line"></div>
+        <div id="readerTo" class="ml-reader-line"></div>
+        <div id="readerDate" class="ml-reader-line"></div>
+        <div id="readerAttachments" class="ml-attachments hidden"></div>
+      </div>
+      <div id="readerBodyText" class="ml-reader-body-text"></div>
+      <div id="readerBodyHtml" class="ml-reader-body-html hidden"></div>
+    </section>
+
+    <!-- Add / Manage Accounts modal -->
+    <div id="accountModal" class="ml-modal hidden">
+      <div class="ml-modal-card">
+        <div class="ml-modal-head">
+          <span>邮箱账号管理</span>
+          <button id="btnCloseModal" class="ml-close-btn">×</button>
+        </div>
+
+        <div id="existingAccountsBox" class="ml-existing-box"></div>
+
+        <div class="ml-divider">添加新邮箱</div>
+
+        <div class="ml-preset-grid" id="presetGrid">
+          <button class="ml-preset-btn active" data-provider="163"><span class="ml-dot" style="background:#e11d48"></span>网易 163</button>
+          <button class="ml-preset-btn" data-provider="qq"><span class="ml-dot" style="background:#38bdf8"></span>QQ 邮箱</button>
+          <button class="ml-preset-btn" data-provider="gmail"><span class="ml-dot" style="background:#f59e0b"></span>Gmail</button>
+          <button class="ml-preset-btn" data-provider="feishu"><span class="ml-dot" style="background:#14b8a6"></span>飞书 / Lark 邮箱</button>
+          <button class="ml-preset-btn" data-provider="custom"><span class="ml-dot" style="background:#a78bfa"></span>自定义 IMAP</button>
+        </div>
+
+        <div id="presetGuide" class="ml-guide"></div>
+
+        <div class="ml-form" id="imapFormFields">
+          <label class="ml-field">
+            <span>显示名称（可选）</span>
+            <input id="inpLabel" type="text" placeholder="例如：网易主力 / QQ 个人 / Gmail" />
+          </label>
+          <label class="ml-field">
+            <span>邮箱地址</span>
+            <input id="inpEmail" type="email" placeholder="example@163.com" />
+          </label>
+          <label class="ml-field">
+            <span>IMAP 授权码 / 应用专用密码（加密存入系统钥匙串）</span>
+            <input id="inpPassword" type="password" placeholder="填写客户端授权码（非网页登录密码）" />
+          </label>
+          <div class="ml-form-row">
+            <label class="ml-field" style="flex:2">
+              <span>IMAP 服务器</span>
+              <input id="inpHost" type="text" value="imap.163.com" />
+            </label>
+            <label class="ml-field" style="flex:1">
+              <span>端口 (SSL)</span>
+              <input id="inpPort" type="number" value="993" />
+            </label>
+          </div>
+        </div>
+
+        <div id="feishuFormFields" class="ml-form hidden">
+          <label class="ml-field">
+            <span>显示名称</span>
+            <input id="inpFeishuLabel" type="text" value="飞书 / Lark 邮箱" />
+          </label>
+        </div>
+
+        <div id="modalFeedback" class="ml-feedback hidden"></div>
+
+        <div class="ml-modal-foot">
+          <button id="btnTestAcct" class="ml-mini-btn">测试连接</button>
+          <button id="btnSaveAcct" class="ml-btn-accent">保存并同步</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="ml-toast hidden"></div>
+  </div>
+  <script src="./panel.js"></script>
+</body>
+</html>

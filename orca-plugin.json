@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "multi-mail-inbox",
+  "name": "Multi-Mail Inbox · 多邮箱聚合",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Bing-Max",
+    "url": "https://github.com/Bing-Max"
+  },
+  "repository": "https://github.com/Bing-Max/orca-mail-inbox",
+  "homepage": "https://github.com/Bing-Max/orca-mail-inbox",
+  "description": "Unified multi-account email inbox in Orca's sidebar supporting NetEase 163 (with RFC 2971 IMAP ID), QQ Mail, Gmail, Feishu/Lark Mail (via lark-cli), and custom IMAP accounts, with OS-keychain secret storage, unread status bar badges, desktop notifications, and full Chinese MIME email reading.",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.jpg",
+    "alt": "Multi-Mail Inbox for Orca: unified sidebar inbox aggregating NetEase 163, QQ Mail, Gmail, and Feishu/Lark Mail with unread badges and safe HTML/text reader"
+  },
+  "screenshots": [
+    {
+      "path": "images/preview-inbox.jpg",
+      "alt": "Unified multi-account inbox list and clean reader view in Orca sidebar",
+      "caption": "多邮箱统一聚合收件箱（163 / QQ / Gmail / 飞书邮箱）与正文阅读视图",
+      "theme": "dark"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "capabilities": [
+    { "kind": "notifications:show" },
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "mail-inbox-panel",
+        "title": "邮箱聚合",
+        "icon": {
+          "path": "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z M22 6l-10 7L2 6",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "multi-mail-inbox.open",
+        "title": "邮箱聚合: 打开侧边栏",
+        "when": "global"
+      },
+      {
+        "id": "multi-mail-inbox.refresh",
+        "title": "邮箱聚合: 立即同步全部邮箱",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "mail-inbox-badge",
+        "alignment": "right",
+        "text": "邮箱",
+        "icon": "file-text",
+        "tone": "neutral",
+        "tooltip": "点击打开多邮箱聚合侧边栏",
+        "command": "multi-mail-inbox.open"
+      }
+    ],
+    "settings": [
+      {
+        "key": "pollIntervalSec",
+        "title": "自动收信间隔（秒）",
+        "description": "后台定时同步所有已启用邮箱的间隔秒数（最低 30 秒）。",
+        "type": "number",
+        "default": 60
+      },
+      {
+        "key": "desktopNotifications",
+        "title": "启用新邮件桌面通知",
+        "description": "任意邮箱收到新未读邮件时弹出系统桌面通知。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "maxPerAccount",
+        "title": "每个邮箱拉取封数",
+        "description": "每次同步从各邮箱收件箱拉取的最新邮件封数（10~60）。",
+        "type": "number",
+        "default": 25
+      },
+      {
+        "key": "larkCliPath",
+        "title": "自定义 lark-cli 路径（可选）",
+        "description": "用于飞书 / Lark 邮箱免密接入，留空自动检测。",
+        "type": "string",
+        "default": ""
+      }
+    ]
+  }
+}
